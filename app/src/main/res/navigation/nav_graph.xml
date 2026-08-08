@@ -9,4 +9,24 @@
         android:id="@+id/homeFeedFragment"
         android:name="com.fomo.app.ui.home.HomeFeedFragment"
         android:label="@string/feed_title" />
+
+    <fragment
+        android:id="@+id/exploreFragment"
+        android:name="com.fomo.app.ui.explore.ExploreFragment"
+        android:label="@string/explore_title" />
+
+    <fragment
+        android:id="@+id/createPostFragment"
+        android:name="com.fomo.app.ui.create.CreatePostFragment"
+        android:label="@string/create_title" />
+
+    <fragment
+        android:id="@+id/trackerFragment"
+        android:name="com.fomo.app.ui.tracker.TrackerFragment"
+        android:label="@string/tracker_title" />
+
+    <fragment
+        android:id="@+id/profileFragment"
+        android:name="com.fomo.app.ui.profile.ProfileFragment"
+        android:label="@string/profile_title" />
 </navigation>

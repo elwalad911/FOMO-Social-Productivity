@@ -10,6 +10,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager.HORIZONTAL
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.SimpleItemAnimator
@@ -45,6 +46,7 @@ class HomeFeedFragment : Fragment(R.layout.fragment_home_feed) {
 
         postAdapter = PostAdapter(
             onOverflowClick = ::showPostActions,
+            onEncourageClick = { post -> viewModel.toggleLike(post.id) },
             onReflectClick = ::showReflectionMessage,
             onShareClick = ::sharePost,
         )
@@ -72,6 +74,12 @@ class HomeFeedFragment : Fragment(R.layout.fragment_home_feed) {
                 Snackbar.LENGTH_SHORT,
             ).show()
         }
+        binding.profileAvatar.setOnClickListener {
+            findNavController().navigate(R.id.profileFragment)
+        }
+        binding.feedPromptCard.setOnClickListener {
+            findNavController().navigate(R.id.createPostFragment)
+        }
         binding.feedCategoryFilters.setOnCheckedStateChangeListener { group, checkedIds ->
             if (isRenderingFilters) return@setOnCheckedStateChangeListener
             val selectedChip = checkedIds.firstOrNull()
@@ -85,7 +93,12 @@ class HomeFeedFragment : Fragment(R.layout.fragment_home_feed) {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewLifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
-                viewModel.uiState.collect(::render)
+                launch { viewModel.uiState.collect(::render) }
+                launch {
+                    viewModel.messages.collect { messageRes ->
+                        Snackbar.make(binding.root, messageRes, Snackbar.LENGTH_SHORT).show()
+                    }
+                }
             }
         }
     }
@@ -219,11 +232,7 @@ class HomeFeedFragment : Fragment(R.layout.fragment_home_feed) {
 
     private fun onStoryClick(story: ProgressStory) {
         if (story.isCurrentUser) {
-            Snackbar.make(
-                binding.root,
-                R.string.share_progress_hint,
-                Snackbar.LENGTH_SHORT,
-            ).show()
+            findNavController().navigate(R.id.createPostFragment)
             return
         }
 

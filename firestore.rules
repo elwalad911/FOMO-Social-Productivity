@@ -1,0 +1,81 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function isPostOwner() {
+      return signedIn() && resource.data.authorId == request.auth.uid;
+    }
+
+    match /posts/{postId} {
+      allow read: if signedIn();
+
+      allow create: if signedIn()
+        && request.resource.data.authorId == request.auth.uid
+        && request.resource.data.keys().hasAll([
+          'authorId',
+          'authorName',
+          'caption',
+          'category',
+          'createdAt',
+          'likeCount',
+          'commentCount'
+        ])
+        && request.resource.data.authorName is string
+        && request.resource.data.authorName.size() > 0
+        && request.resource.data.caption is string
+        && request.resource.data.caption.size() >= 3
+        && request.resource.data.caption.size() <= 500
+        && request.resource.data.category is string
+        && request.resource.data.category.size() > 0
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.likeCount == 0
+        && request.resource.data.commentCount == 0;
+
+      allow update: if signedIn() && (
+        (
+          isPostOwner()
+          && request.resource.data.authorId == resource.data.authorId
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'caption',
+            'category',
+            'circleName',
+            'milestoneText',
+            'imageUrl'
+          ])
+        )
+        ||
+        (
+          request.resource.data.diff(resource.data).affectedKeys().hasOnly(['likeCount'])
+          && request.resource.data.likeCount >= 0
+          && (
+            (
+              request.resource.data.likeCount == resource.data.likeCount + 1
+              && !exists(/databases/$(database)/documents/posts/$(postId)/likes/$(request.auth.uid))
+              && existsAfter(/databases/$(database)/documents/posts/$(postId)/likes/$(request.auth.uid))
+            )
+            ||
+            (
+              request.resource.data.likeCount == resource.data.likeCount - 1
+              && exists(/databases/$(database)/documents/posts/$(postId)/likes/$(request.auth.uid))
+              && !existsAfter(/databases/$(database)/documents/posts/$(postId)/likes/$(request.auth.uid))
+            )
+          )
+        )
+      );
+
+      allow delete: if isPostOwner();
+
+      match /likes/{userId} {
+        allow read: if signedIn();
+        allow create: if signedIn()
+          && request.auth.uid == userId
+          && request.resource.data.userId == request.auth.uid;
+        allow delete: if signedIn() && request.auth.uid == userId;
+      }
+    }
+  }
+}

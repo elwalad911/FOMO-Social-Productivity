@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <style name="Theme.FOMO" parent="Theme.Material3.Light.NoActionBar">
-        <item name="colorPrimary">@color/fomo_coral</item>
+        <item name="colorPrimary">@color/fomo_primary</item>
         <item name="colorOnPrimary">@color/fomo_on_coral</item>
-        <item name="colorPrimaryContainer">@color/fomo_peach</item>
+        <item name="colorPrimaryContainer">@color/fomo_mint_soft</item>
         <item name="colorOnPrimaryContainer">@color/fomo_charcoal</item>
         <item name="colorSurface">@color/fomo_surface_elevated</item>
         <item name="colorOnSurface">@color/fomo_charcoal</item>

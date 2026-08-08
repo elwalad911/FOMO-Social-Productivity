@@ -1,17 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="fomo_background">#FFF9F5</color>
-    <color name="fomo_surface">#FFF7F2</color>
+    <color name="fomo_background">#F6F8F5</color>
+    <color name="fomo_surface">#F3F6F2</color>
     <color name="fomo_surface_elevated">#FFFFFFFF</color>
-    <color name="fomo_charcoal">#252321</color>
-    <color name="fomo_text_secondary">#6F6965</color>
-    <color name="fomo_peach">#FFE5D8</color>
-    <color name="fomo_coral">#F17264</color>
-    <color name="fomo_coral_dark">#B84339</color>
-    <color name="fomo_soft_white">#FFFCF9</color>
-    <color name="fomo_outline">#1A3B3531</color>
+    <color name="fomo_charcoal">#17221E</color>
+    <color name="fomo_text_secondary">#69756F</color>
+    <color name="fomo_primary">#1F7A68</color>
+    <color name="fomo_primary_dark">#125A4C</color>
+    <color name="fomo_mint_soft">#DDF3EB</color>
+    <color name="fomo_mint">#BCE8D9</color>
+    <color name="fomo_peach">#DDF3EB</color>
+    <color name="fomo_coral">#1F7A68</color>
+    <color name="fomo_coral_dark">#125A4C</color>
+    <color name="fomo_soft_white">#FBFDFB</color>
+    <color name="fomo_outline">#263E4B44</color>
+    <color name="fomo_icon_muted">#6E7A74</color>
     <color name="fomo_error">#B3261E</color>
     <color name="fomo_on_coral">#FFFFFFFF</color>
     <color name="fomo_google_button">#FFFFFFFF</color>
-    <color name="fomo_illustration_soft">#FFEFE7</color>
+    <color name="fomo_illustration_soft">#EAF7F2</color>
+    <color name="fomo_warning_soft">#FFF4D6</color>
 </resources>

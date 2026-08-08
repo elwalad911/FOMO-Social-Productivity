@@ -3,6 +3,6 @@
     <corners android:radius="14dp" />
     <gradient
         android:angle="315"
-        android:endColor="@color/fomo_coral"
-        android:startColor="#FFFFB89F" />
+        android:endColor="@color/fomo_primary_dark"
+        android:startColor="#FF38A58E" />
 </shape>

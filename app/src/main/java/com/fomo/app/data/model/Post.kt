@@ -4,6 +4,7 @@ import java.util.Date
 
 data class Post(
     val id: String,
+    val authorId: String?,
     val authorName: String,
     val authorHandle: String?,
     val avatarUrl: String?,
@@ -13,4 +14,6 @@ data class Post(
     val caption: String,
     val imageUrl: String?,
     val milestoneText: String?,
+    val likeCount: Long = 0,
+    val commentCount: Long = 0,
 )

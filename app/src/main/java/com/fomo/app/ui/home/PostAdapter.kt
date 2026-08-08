@@ -16,6 +16,7 @@ import com.fomo.app.databinding.ItemPostBinding
 
 class PostAdapter(
     private val onOverflowClick: (Post, android.view.View) -> Unit,
+    private val onEncourageClick: (Post) -> Unit,
     private val onReflectClick: (Post) -> Unit,
     private val onShareClick: (Post) -> Unit,
 ) : ListAdapter<Post, PostAdapter.PostViewHolder>(PostDiffCallback) {
@@ -99,6 +100,7 @@ class PostAdapter(
                     encouragedPostIds.remove(post.id)
                 }
                 renderEncouragement(post)
+                onEncourageClick(post)
             }
             binding.reflectButton.setOnClickListener {
                 onReflectClick(post)

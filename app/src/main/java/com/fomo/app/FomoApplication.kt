@@ -7,6 +7,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.FirebaseFirestoreSettings
 import com.google.firebase.firestore.MemoryCacheSettings
+import com.google.firebase.storage.FirebaseStorage
 
 class FomoApplication : Application() {
 
@@ -27,6 +28,7 @@ class FomoApplication : Application() {
             .build()
         database.firestoreSettings = settings
         firestore = database
+        firebaseStorage = FirebaseStorage.getInstance(firebaseApp)
     }
 
     companion object {
@@ -38,8 +40,13 @@ class FomoApplication : Application() {
         @Volatile
         private var firestore: FirebaseFirestore? = null
 
+        @Volatile
+        private var firebaseStorage: FirebaseStorage? = null
+
         fun firebaseAuthOrNull(): FirebaseAuth? = firebaseAuth
 
         fun firestoreOrNull(): FirebaseFirestore? = firestore
+
+        fun firebaseStorageOrNull(): FirebaseStorage? = firebaseStorage
     }
 }

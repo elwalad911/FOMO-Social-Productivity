@@ -16,8 +16,10 @@
     <string name="productivity_illustration_content_description">Abstract cards representing steady personal progress</string>
     <string name="milestone_icon_content_description">Milestone</string>
 
-    <string name="feed_title">Moving onward</string>
-    <string name="feed_subtitle">Progress from your circles</string>
+    <string name="feed_title">FOMO</string>
+    <string name="feed_subtitle">Progress from your circles, not the noise</string>
+    <string name="feed_prompt_title">What moved you forward today?</string>
+    <string name="feed_prompt_subtitle">Share a small win with your circle.</string>
     <string name="feed_loading_content_description">Loading current posts</string>
     <string name="feed_empty_icon_content_description">No progress posts yet</string>
     <string name="feed_empty_title">A fresh start</string>
@@ -64,4 +66,79 @@
     <string name="share_post_content_description">Share this progress</string>
     <string name="share_post_text">%1$s shared progress on FOMO:\n\n%2$s</string>
     <string name="share_post_chooser_title">Share progress</string>
+
+    <string name="nav_feed">Feed</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_create">Create</string>
+    <string name="nav_tracker">Tracker</string>
+    <string name="nav_profile">Profile</string>
+    <string name="post_like_error">Your encouragement could not be saved. Please try again.</string>
+
+    <string name="explore_title">Explore</string>
+    <string name="explore_subtitle">Discover ideas and honest progress from the FOMO community.</string>
+    <string name="explore_search_hint">Search people, topics, or circles</string>
+    <string name="explore_empty_title">No matching progress</string>
+    <string name="explore_empty_message">Try a different keyword or come back when the community has shared more.</string>
+    <string name="explore_load_error">Explore could not be loaded right now.</string>
+
+    <string name="create_title">Share progress</string>
+    <string name="create_subtitle">Document the step, not the performance.</string>
+    <string name="create_photo_label">Progress photo</string>
+    <string name="create_add_photo">Add a photo</string>
+    <string name="create_add_photo_support">Optional · JPG, PNG, or WebP</string>
+    <string name="create_photo_content_description">Selected progress photo</string>
+    <string name="create_remove_photo_content_description">Remove selected photo</string>
+    <string name="create_caption_hint">What moved you forward?</string>
+    <string name="create_caption_helper">Share a specific step, lesson, or win.</string>
+    <string name="create_caption_counter">%1$d / %2$d</string>
+    <string name="create_category_hint">Category</string>
+    <string name="create_circle_hint">Circle name (optional)</string>
+    <string name="create_milestone_hint">Milestone (optional)</string>
+    <string name="create_publish">Publish progress</string>
+    <string name="create_publishing">Publishing…</string>
+    <string name="create_caption_error">Write at least 3 characters about your progress.</string>
+    <string name="create_category_error">Choose a category first.</string>
+    <string name="create_publish_error">Your post could not be published. Check Firestore and Storage rules, then try again.</string>
+    <string name="create_publish_success">Your progress is now live.</string>
+
+    <string name="tracker_title">Momentum</string>
+    <string name="tracker_subtitle">A private view of your consistency.</string>
+    <string name="tracker_weekly_goal">This week’s rhythm</string>
+    <string name="tracker_weekly_goal_format">%1$d of %2$d progress posts</string>
+    <string name="tracker_total_posts">Total posts</string>
+    <string name="tracker_this_week">This week</string>
+    <string name="tracker_categories">Topics</string>
+    <string name="tracker_streak">Day streak</string>
+    <string name="tracker_top_category">Most practiced</string>
+    <string name="tracker_top_category_none">Start posting to reveal your strongest rhythm.</string>
+    <string name="tracker_recent_activity">Recent activity</string>
+    <string name="tracker_empty_title">Your momentum starts here</string>
+    <string name="tracker_empty_message">Publish your first progress update and your private tracker will come alive.</string>
+    <string name="tracker_load_error">Your tracker could not be loaded right now.</string>
+    <string name="tracker_value_format">%1$d</string>
+
+    <string name="profile_title">Profile</string>
+    <string name="profile_subtitle">Your growth archive</string>
+    <string name="profile_google_account">Signed in securely with Google</string>
+    <string name="profile_posts">Posts</string>
+    <string name="profile_topics">Topics</string>
+    <string name="profile_streak">Day streak</string>
+    <string name="profile_progress_grid">Your progress</string>
+    <string name="profile_empty_posts">Your published photos and reflections will appear here.</string>
+    <string name="profile_logout">Sign out</string>
+    <string name="profile_logout_title">Sign out of FOMO?</string>
+    <string name="profile_logout_message">You will return to the Google sign-in screen.</string>
+    <string name="cancel">Cancel</string>
+    <string name="profile_load_error">Your profile archive could not be loaded.</string>
+    <string name="profile_fallback_name">FOMO Member</string>
+    <string name="profile_avatar_large_content_description">Your Google profile photo</string>
+
+    <string-array name="post_categories">
+        <item>Daily progress</item>
+        <item>Deep work</item>
+        <item>Mindful habit</item>
+        <item>Learning</item>
+        <item>Health</item>
+        <item>Creative work</item>
+    </string-array>
 </resources>
