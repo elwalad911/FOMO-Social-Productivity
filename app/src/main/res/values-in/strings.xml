@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FOMO</string>
+    <string name="fomo_wordmark">FOMO</string>
+    <string name="login_headline">Fokus pada hal yang membawamu maju.</string>
+    <string name="login_supporting_text">Bangun momentum sehat, bagikan pencapaian bermakna, dan bertumbuh bersama komunitas yang merayakan progres—bukan popularitas.</string>
+    <string name="continue_with_google">Lanjutkan dengan Google</string>
+    <string name="login_privacy_note">Dengan melanjutkan, kamu setuju menjaga FOMO tetap suportif, saling menghormati, dan bebas dari metrik popularitas publik.</string>
+    <string name="auth_configuration_missing">Firebase belum dikonfigurasi. Tambahkan google-services.json dan aktifkan login Google.</string>
+    <string name="auth_network_required">Koneksi internet aktif diperlukan untuk masuk.</string>
+    <string name="auth_invalid_credential">Google mengembalikan respons login yang tidak didukung. Coba lagi.</string>
+    <string name="auth_sign_in_failed">Kamu belum bisa masuk saat ini. Periksa koneksi lalu coba lagi.</string>
+    <string name="auth_loading_description">Sedang masuk dengan Google</string>
+    <string name="google_sign_in_content_description">Lanjutkan secara aman dengan Google</string>
+    <string name="fomo_logo_content_description">Logo aplikasi FOMO</string>
+    <string name="productivity_illustration_content_description">Kartu abstrak yang menggambarkan progres pribadi yang konsisten</string>
+    <string name="milestone_icon_content_description">Pencapaian</string>
+
+    <string name="feed_title">Terus melangkah</string>
+    <string name="feed_subtitle">Progres dari circle kamu</string>
+    <string name="feed_loading_content_description">Memuat posting terbaru</string>
+    <string name="feed_empty_icon_content_description">Belum ada posting progres</string>
+    <string name="feed_empty_title">Awal yang baru</string>
+    <string name="feed_empty_message">Posting progres baru dari circle kamu akan muncul di sini.</string>
+    <string name="feed_error_icon_content_description">Muat ulang feed</string>
+    <string name="feed_error_title">Feed belum bisa diperbarui</string>
+    <string name="feed_load_error">FOMO belum bisa dijangkau. Periksa koneksi lalu coba lagi.</string>
+    <string name="feed_online_required">FOMO memerlukan koneksi langsung. Posting cache tidak ditampilkan seolah-olah terbaru.</string>
+    <string name="feed_configuration_error">Firestore belum dikonfigurasi. Tambahkan konfigurasi Firebase untuk memuat feed.</string>
+    <string name="retry">Coba lagi</string>
+    <string name="profile_avatar_content_description">Avatar profilmu</string>
+
+    <string name="avatar_generic_content_description">Avatar anggota</string>
+    <string name="avatar_content_description">Avatar %1$s</string>
+    <string name="post_image_generic_content_description">Foto progres</string>
+    <string name="post_image_content_description">Progres yang dibagikan %1$s</string>
+    <string name="post_options_content_description">Opsi posting</string>
+    <string name="author_handle_format">@%1$s</string>
+    <string name="community_member">Komunitas FOMO</string>
+    <string name="hide_post">Sembunyikan posting ini</string>
+    <string name="mute_circle">Bisukan circle untuk sementara</string>
+    <string name="post_hidden_confirmation">Posting disembunyikan untuk sesi ini.</string>
+    <string name="circle_muted_confirmation">Circle dibisukan untuk sesi ini.</string>
+</resources>

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FOMO</string>
+    <string name="fomo_wordmark">FOMO</string>
+    <string name="login_headline">Focus on what moves you forward.</string>
+    <string name="login_supporting_text">Build healthy momentum, share meaningful milestones, and grow with a community that celebrates progress—not popularity.</string>
+    <string name="continue_with_google">Continue with Google</string>
+    <string name="login_privacy_note">By continuing, you agree to keep FOMO supportive, respectful, and free from public popularity metrics.</string>
+    <string name="auth_configuration_missing">Firebase is not configured yet. Add google-services.json and enable Google sign-in.</string>
+    <string name="auth_network_required">An active internet connection is required to sign in.</string>
+    <string name="auth_invalid_credential">Google returned an unsupported sign-in response. Please try again.</string>
+    <string name="auth_sign_in_failed">We could not sign you in right now. Check your connection and try again.</string>
+    <string name="auth_loading_description">Signing in with Google</string>
+    <string name="google_sign_in_content_description">Continue securely with Google</string>
+    <string name="fomo_logo_content_description">FOMO app logo</string>
+    <string name="productivity_illustration_content_description">Abstract cards representing steady personal progress</string>
+    <string name="milestone_icon_content_description">Milestone</string>
+
+    <string name="feed_title">Moving onward</string>
+    <string name="feed_subtitle">Progress from your circles</string>
+    <string name="feed_loading_content_description">Loading current posts</string>
+    <string name="feed_empty_icon_content_description">No progress posts yet</string>
+    <string name="feed_empty_title">A fresh start</string>
+    <string name="feed_empty_message">New progress posts from your circles will appear here.</string>
+    <string name="feed_error_icon_content_description">Refresh feed</string>
+    <string name="feed_error_title">Couldn’t refresh your feed</string>
+    <string name="feed_load_error">We couldn’t reach FOMO right now. Check your connection and try again.</string>
+    <string name="feed_online_required">FOMO needs a live connection. Cached posts are never shown as current.</string>
+    <string name="feed_configuration_error">Firestore is not configured yet. Add the Firebase configuration to load the feed.</string>
+    <string name="retry">Try again</string>
+    <string name="profile_avatar_content_description">Your profile avatar</string>
+
+    <string name="avatar_generic_content_description">Member avatar</string>
+    <string name="avatar_content_description">%1$s’s avatar</string>
+    <string name="post_image_generic_content_description">Progress photo</string>
+    <string name="post_image_content_description">Progress shared by %1$s</string>
+    <string name="post_options_content_description">Post options</string>
+    <string name="author_handle_format">@%1$s</string>
+    <string name="community_member">FOMO community</string>
+    <string name="hide_post">Hide this post</string>
+    <string name="mute_circle">Mute this circle for now</string>
+    <string name="post_hidden_confirmation">Post hidden for this session.</string>
+    <string name="circle_muted_confirmation">Circle muted for this session.</string>
+</resources>

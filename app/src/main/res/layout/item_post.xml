@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.card.MaterialCardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/space_16"
+    app:cardBackgroundColor="@color/fomo_surface_elevated"
+    app:cardCornerRadius="24dp"
+    app:cardElevation="1dp"
+    app:strokeColor="@color/fomo_outline"
+    app:strokeWidth="1dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="@dimen/space_16">
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/author_avatar"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/avatar_generic_content_description"
+            android:scaleType="centerCrop"
+            android:src="@drawable/bg_avatar_placeholder"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.FOMO.Circle"
+            app:strokeColor="@color/fomo_outline"
+            app:strokeWidth="1dp" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/author_name"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+            android:textColor="@color/fomo_charcoal"
+            android:textStyle="bold"
+            app:layout_constraintEnd_toStartOf="@id/post_timestamp"
+            app:layout_constraintStart_toEndOf="@id/author_avatar"
+            app:layout_constraintTop_toTopOf="@id/author_avatar"
+            android:layout_marginStart="@dimen/space_12"
+            tools:text="Maya Chen" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/post_context"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+            android:textColor="@color/fomo_text_secondary"
+            app:layout_constraintBottom_toBottomOf="@id/author_avatar"
+            app:layout_constraintEnd_toStartOf="@id/post_overflow"
+            app:layout_constraintStart_toStartOf="@id/author_name"
+            tools:text="Morning Momentum" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/post_timestamp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="@dimen/space_4"
+            android:textAppearance="@style/TextAppearance.Material3.BodySmall"
+            android:textColor="@color/fomo_text_secondary"
+            app:layout_constraintEnd_toStartOf="@id/post_overflow"
+            app:layout_constraintTop_toTopOf="@id/author_avatar"
+            tools:text="12m" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/post_overflow"
+            style="@style/Widget.Material3.Button.IconButton"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:contentDescription="@string/post_options_content_description"
+            app:icon="@drawable/ic_more_vert"
+            app:iconTint="@color/fomo_charcoal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+        <com.google.android.material.chip.Chip
+            android:id="@+id/category_chip"
+            style="@style/Widget.Material3.Chip.Assist"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_16"
+            android:checkable="false"
+            android:clickable="false"
+            android:minHeight="36dp"
+            android:textColor="@color/fomo_charcoal"
+            app:chipBackgroundColor="@color/fomo_peach"
+            app:chipStrokeWidth="0dp"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/author_avatar"
+            tools:text="Deep work" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/post_caption"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_12"
+            android:lineSpacingExtra="3dp"
+            android:textAppearance="@style/TextAppearance.Material3.BodyLarge"
+            android:textColor="@color/fomo_charcoal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/category_chip"
+            tools:text="Finished my first distraction-free study block before breakfast. Small start, real momentum." />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/post_media"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="@dimen/space_16"
+            android:contentDescription="@string/post_image_generic_content_description"
+            android:scaleType="centerCrop"
+            android:visibility="gone"
+            app:layout_constraintDimensionRatio="16:10"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/post_caption"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.FOMO.Media"
+            tools:src="@drawable/bg_media_placeholder"
+            tools:visibility="visible" />
+
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/milestone_container"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_12"
+            android:visibility="gone"
+            app:cardBackgroundColor="@color/fomo_soft_white"
+            app:cardCornerRadius="18dp"
+            app:cardElevation="0dp"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/post_media"
+            app:strokeColor="@color/fomo_outline"
+            app:strokeWidth="1dp"
+            tools:visibility="visible">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:minHeight="56dp"
+                android:orientation="horizontal"
+                android:paddingStart="@dimen/space_16"
+                android:paddingTop="@dimen/space_12"
+                android:paddingEnd="@dimen/space_16"
+                android:paddingBottom="@dimen/space_12">
+
+                <ImageView
+                    android:layout_width="28dp"
+                    android:layout_height="28dp"
+                    android:contentDescription="@string/milestone_icon_content_description"
+                    android:src="@drawable/ic_milestone" />
+
+                <com.google.android.material.textview.MaterialTextView
+                    android:id="@+id/milestone_text"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/space_12"
+                    android:layout_weight="1"
+                    android:textAppearance="@style/TextAppearance.Material3.LabelLarge"
+                    android:textColor="@color/fomo_charcoal"
+                    tools:text="7-day consistency milestone" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+</com.google.android.material.card.MaterialCardView>

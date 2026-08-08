@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.FOMO" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/fomo_coral</item>
+        <item name="colorOnPrimary">@color/fomo_on_coral</item>
+        <item name="colorPrimaryContainer">@color/fomo_peach</item>
+        <item name="colorOnPrimaryContainer">@color/fomo_charcoal</item>
+        <item name="colorSurface">@color/fomo_surface_elevated</item>
+        <item name="colorOnSurface">@color/fomo_charcoal</item>
+        <item name="colorOutline">@color/fomo_outline</item>
+        <item name="colorError">@color/fomo_error</item>
+        <item name="android:fontFamily">sans-serif</item>
+        <item name="fontFamily">sans-serif</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">true</item>
+        <item name="android:windowLightNavigationBar">true</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="android:forceDarkAllowed">false</item>
+    </style>
+</resources>

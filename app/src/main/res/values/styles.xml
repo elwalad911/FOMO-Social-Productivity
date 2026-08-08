@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Widget.FOMO.GoogleButton" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/fomo_google_button</item>
+        <item name="android:textColor">@color/fomo_charcoal</item>
+        <item name="android:textStyle">bold</item>
+        <item name="cornerRadius">18dp</item>
+        <item name="strokeColor">@color/fomo_outline</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="elevation">1dp</item>
+        <item name="rippleColor">@color/fomo_peach</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.FOMO" parent="" />
+
+    <style name="ShapeAppearanceOverlay.FOMO.Circle">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
+    <style name="ShapeAppearanceOverlay.FOMO.Media">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
+    </style>
+</resources>

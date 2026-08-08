@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fomo_background">#FFF9F5</color>
+    <color name="fomo_surface">#FFF7F2</color>
+    <color name="fomo_surface_elevated">#FFFFFFFF</color>
+    <color name="fomo_charcoal">#252321</color>
+    <color name="fomo_text_secondary">#6F6965</color>
+    <color name="fomo_peach">#FFE5D8</color>
+    <color name="fomo_coral">#F17264</color>
+    <color name="fomo_coral_dark">#B84339</color>
+    <color name="fomo_soft_white">#FFFCF9</color>
+    <color name="fomo_outline">#1A3B3531</color>
+    <color name="fomo_error">#B3261E</color>
+    <color name="fomo_on_coral">#FFFFFFFF</color>
+    <color name="fomo_google_button">#FFFFFFFF</color>
+    <color name="fomo_illustration_soft">#FFEFE7</color>
+</resources>
