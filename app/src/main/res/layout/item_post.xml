@@ -170,6 +170,50 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_8"
+            android:orientation="horizontal"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@id/milestone_container">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/encourage_button"
+                style="@style/Widget.Material3.Button.TextButton.Icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/encourage"
+                android:textColor="@color/fomo_charcoal"
+                app:icon="@drawable/ic_heart_outline"
+                app:iconTint="@color/fomo_coral_dark" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/reflect_button"
+                style="@style/Widget.Material3.Button.TextButton.Icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/reflect"
+                android:textColor="@color/fomo_charcoal"
+                app:icon="@drawable/ic_chat_bubble_outline"
+                app:iconTint="@color/fomo_charcoal" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/share_button"
+                style="@style/Widget.Material3.Button.TextButton.Icon"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/share"
+                android:textColor="@color/fomo_charcoal"
+                app:icon="@drawable/ic_share"
+                app:iconTint="@color/fomo_charcoal" />
+
+        </LinearLayout>
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
 </com.google.android.material.card.MaterialCardView>

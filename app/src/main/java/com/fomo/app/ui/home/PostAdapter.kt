@@ -3,6 +3,7 @@ package com.fomo.app.ui.home
 import android.text.format.DateUtils
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.content.ContextCompat
 import androidx.core.view.isGone
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.DiffUtil
@@ -15,7 +16,11 @@ import com.fomo.app.databinding.ItemPostBinding
 
 class PostAdapter(
     private val onOverflowClick: (Post, android.view.View) -> Unit,
+    private val onReflectClick: (Post) -> Unit,
+    private val onShareClick: (Post) -> Unit,
 ) : ListAdapter<Post, PostAdapter.PostViewHolder>(PostDiffCallback) {
+
+    private val encouragedPostIds = mutableSetOf<String>()
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): PostViewHolder {
         val binding = ItemPostBinding.inflate(
@@ -88,6 +93,43 @@ class PostAdapter(
             binding.postOverflow.setOnClickListener { view ->
                 onOverflowClick(post, view)
             }
+            renderEncouragement(post)
+            binding.encourageButton.setOnClickListener {
+                if (!encouragedPostIds.add(post.id)) {
+                    encouragedPostIds.remove(post.id)
+                }
+                renderEncouragement(post)
+            }
+            binding.reflectButton.setOnClickListener {
+                onReflectClick(post)
+            }
+            binding.shareButton.setOnClickListener {
+                onShareClick(post)
+            }
+        }
+
+        private fun renderEncouragement(post: Post) {
+            val context = binding.root.context
+            val isEncouraged = post.id in encouragedPostIds
+            binding.encourageButton.setText(
+                if (isEncouraged) R.string.encouraged else R.string.encourage,
+            )
+            binding.encourageButton.setIconResource(
+                if (isEncouraged) R.drawable.ic_heart_filled else R.drawable.ic_heart_outline,
+            )
+            binding.encourageButton.setTextColor(
+                ContextCompat.getColor(
+                    context,
+                    if (isEncouraged) R.color.fomo_coral_dark else R.color.fomo_charcoal,
+                ),
+            )
+            binding.encourageButton.contentDescription = context.getString(
+                if (isEncouraged) {
+                    R.string.encouraged_post_content_description
+                } else {
+                    R.string.encourage_post_content_description
+                },
+            )
         }
     }
 

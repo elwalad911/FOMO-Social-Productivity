@@ -29,6 +29,18 @@
     <string name="feed_configuration_error">Firestore is not configured yet. Add the Firebase configuration to load the feed.</string>
     <string name="retry">Try again</string>
     <string name="profile_avatar_content_description">Your profile avatar</string>
+    <string name="notifications_content_description">Open notifications</string>
+    <string name="no_new_notifications">You’re all caught up.</string>
+    <string name="recent_progress">Recent progress</string>
+    <string name="progress_not_popularity">Progress, not popularity</string>
+    <string name="feed_filter_all">For you</string>
+    <string name="feed_filter_empty_title">Nothing here yet</string>
+    <string name="feed_filter_empty_message">Choose another topic or refresh to see more progress.</string>
+    <string name="your_progress">Your progress</string>
+    <string name="your_progress_content_description">Add your progress update</string>
+    <string name="progress_story_content_description">View progress from %1$s</string>
+    <string name="you">You</string>
+    <string name="share_progress_hint">Your progress composer will open from the Create screen.</string>
 
     <string name="avatar_generic_content_description">Member avatar</string>
     <string name="avatar_content_description">%1$s’s avatar</string>
@@ -41,4 +53,15 @@
     <string name="mute_circle">Mute this circle for now</string>
     <string name="post_hidden_confirmation">Post hidden for this session.</string>
     <string name="circle_muted_confirmation">Circle muted for this session.</string>
+    <string name="encourage">Encourage</string>
+    <string name="encouraged">Encouraged</string>
+    <string name="encourage_post_content_description">Encourage this progress without a public count</string>
+    <string name="encouraged_post_content_description">Remove your encouragement</string>
+    <string name="reflect">Reflect</string>
+    <string name="share">Share</string>
+    <string name="reflect_on_post_content_description">Reflect on this progress</string>
+    <string name="reflection_hint">Reflections on %1$s’s progress stay private and never add a public count.</string>
+    <string name="share_post_content_description">Share this progress</string>
+    <string name="share_post_text">%1$s shared progress on FOMO:\n\n%2$s</string>
+    <string name="share_post_chooser_title">Share progress</string>
 </resources>

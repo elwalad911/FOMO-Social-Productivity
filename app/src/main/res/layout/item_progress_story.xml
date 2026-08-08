@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="82dp"
+    android:layout_height="wrap_content"
+    android:foreground="?attr/selectableItemBackgroundBorderless"
+    android:gravity="center"
+    android:minHeight="96dp"
+    android:paddingStart="5dp"
+    android:paddingEnd="5dp">
+
+    <com.google.android.material.imageview.ShapeableImageView
+        android:id="@+id/story_avatar"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:contentDescription="@string/avatar_generic_content_description"
+        android:padding="3dp"
+        android:scaleType="centerCrop"
+        android:src="@drawable/bg_avatar_placeholder"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.FOMO.Circle"
+        app:strokeColor="@color/fomo_coral"
+        app:strokeWidth="2dp" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/add_progress_badge"
+        android:layout_width="24dp"
+        android:layout_height="24dp"
+        android:background="@drawable/bg_add_progress_badge"
+        android:gravity="center"
+        android:text="+"
+        android:textAppearance="@style/TextAppearance.Material3.TitleMedium"
+        android:textColor="@color/fomo_on_coral"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/story_avatar"
+        app:layout_constraintEnd_toEndOf="@id/story_avatar" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/story_name"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.Material3.LabelSmall"
+        android:textColor="@color/fomo_charcoal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/story_avatar"
+        tools:text="Nadia" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>
