@@ -1,5 +1,6 @@
 *.iml
 .gradle/
+.kotlin/
 local.properties
 .idea/
 .DS_Store
@@ -8,3 +9,5 @@ captures/
 .externalNativeBuild/
 .cxx/
 app/google-services.json
+hs_err_pid*.log
+replay_pid*.log

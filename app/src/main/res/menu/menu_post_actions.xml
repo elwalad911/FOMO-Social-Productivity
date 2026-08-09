@@ -1,6 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <menu xmlns:android="http://schemas.android.com/apk/res/android">
     <item
+        android:id="@+id/action_open_reference"
+        android:title="@string/open_reference"
+        android:visible="false" />
+    <item
         android:id="@+id/action_hide_post"
         android:title="@string/hide_post" />
     <item

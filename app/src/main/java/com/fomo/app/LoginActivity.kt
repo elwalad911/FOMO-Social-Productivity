@@ -63,6 +63,12 @@ class LoginActivity : AppCompatActivity() {
         binding.googleSignInButton.setOnClickListener {
             beginGoogleSignIn()
         }
+        binding.emailSignInButton.setOnClickListener {
+            startActivity(Intent(this, EmailLoginActivity::class.java))
+        }
+        binding.loginNewAccountNote.setOnClickListener {
+            startActivity(Intent(this, RegisterActivity::class.java))
+        }
     }
 
     override fun onStart() {

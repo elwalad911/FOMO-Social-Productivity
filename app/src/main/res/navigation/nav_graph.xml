@@ -11,9 +11,9 @@
         android:label="@string/feed_title" />
 
     <fragment
-        android:id="@+id/exploreFragment"
-        android:name="com.fomo.app.ui.explore.ExploreFragment"
-        android:label="@string/explore_title" />
+        android:id="@+id/circleDiscussionFragment"
+        android:name="com.fomo.app.ui.circles.CircleDiscussionFragment"
+        android:label="@string/circles_title" />
 
     <fragment
         android:id="@+id/createPostFragment"
@@ -29,4 +29,32 @@
         android:id="@+id/profileFragment"
         android:name="com.fomo.app.ui.profile.ProfileFragment"
         android:label="@string/profile_title" />
+
+    <fragment
+        android:id="@+id/directMessagesFragment"
+        android:name="com.fomo.app.ui.messages.DirectMessagesFragment"
+        android:label="@string/direct_messages_title" />
+
+    <fragment
+        android:id="@+id/directChatFragment"
+        android:name="com.fomo.app.ui.messages.DirectChatFragment"
+        android:label="@string/direct_chat_title">
+        <argument
+            android:name="peerId"
+            app:argType="string" />
+        <argument
+            android:name="peerName"
+            app:argType="string" />
+        <argument
+            android:name="peerHandle"
+            app:argType="string" />
+        <argument
+            android:name="peerAvatar"
+            app:argType="string"
+            app:nullable="true" />
+        <argument
+            android:name="peerBio"
+            app:argType="string"
+            app:nullable="true" />
+    </fragment>
 </navigation>
