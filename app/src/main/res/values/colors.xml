@@ -20,4 +20,8 @@
     <color name="fomo_google_button">#FFFFFFFF</color>
     <color name="fomo_illustration_soft">#EAF7F2</color>
     <color name="fomo_warning_soft">#FFF4D6</color>
+    <color name="login_header">#0D8587</color>
+    <color name="login_header_dark">#086D72</color>
+    <color name="login_header_blob">#79C3AD</color>
+    <color name="login_sheet">#F8FBFA</color>
 </resources>

@@ -141,4 +141,10 @@
         <item>Kesehatan</item>
         <item>Karya kreatif</item>
     </string-array>
+    <string name="login_greeting">Halo!</string>
+    <string name="login_welcome">Selamat datang di FOMO</string>
+    <string name="login_card_title">Masuk</string>
+    <string name="login_card_support">Lanjutkan dengan akun Google yang ingin kamu gunakan untuk FOMO.</string>
+    <string name="login_continue_label">atau lanjutkan dengan</string>
+    <string name="login_new_account_note">Baru di sini? Profil FOMO kamu akan dibuat secara otomatis.</string>
 </resources>

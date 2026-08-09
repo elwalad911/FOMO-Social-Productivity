@@ -141,4 +141,10 @@
         <item>Health</item>
         <item>Creative work</item>
     </string-array>
+    <string name="login_greeting">Hello!</string>
+    <string name="login_welcome">Welcome to FOMO</string>
+    <string name="login_card_title">Login</string>
+    <string name="login_card_support">Continue with the Google account you want to use for FOMO.</string>
+    <string name="login_continue_label">or continue with</string>
+    <string name="login_new_account_note">New here? Your FOMO profile will be created automatically.</string>
 </resources>
