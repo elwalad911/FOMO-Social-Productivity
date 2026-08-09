@@ -22,10 +22,11 @@
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/main_bottom_navigation"
         android:layout_width="0dp"
-        android:layout_height="72dp"
+        android:layout_height="80dp"
         android:background="@color/fomo_surface_elevated"
         android:elevation="10dp"
-        app:itemActiveIndicatorColor="@color/fomo_mint_soft"
+        app:itemActiveIndicatorStyle="@null"
+        app:itemHorizontalTranslationEnabled="false"
         app:itemIconSize="24dp"
         app:itemIconTint="@color/bottom_nav_item_color"
         app:itemRippleColor="@color/fomo_mint_soft"

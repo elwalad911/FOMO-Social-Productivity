@@ -18,4 +18,21 @@
         <item name="android:windowNoTitle">true</item>
         <item name="android:forceDarkAllowed">false</item>
     </style>
+
+    <!-- Style buat benerin Navbar yang tabrakan -->
+    <style name="BottomNavText.Active" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">11sp</item>
+        <item name="android:fontWeight">600</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <style name="BottomNavText.Inactive" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">10sp</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <style name="App.CustomIndicator" parent="">
+        <item name="android:color">@color/fomo_mint_soft</item>
+        <item name="android:height">32dp</item>
+    </style>
 </resources>
