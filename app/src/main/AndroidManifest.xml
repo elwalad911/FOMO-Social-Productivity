@@ -20,6 +20,23 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
+            android:name=".RegisterActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FOMO"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".EmailLoginActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FOMO"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".UserProfileActivity"
+            android:exported="false"
+            android:theme="@style/Theme.FOMO" />
+
+        <activity
             android:name=".LoginActivity"
             android:exported="true"
             android:theme="@style/Theme.FOMO">

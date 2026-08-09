@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fomo_background"
+    tools:context=".ui.messages.DirectChatFragment">
+
+    <LinearLayout
+        android:id="@+id/direct_chat_header"
+        android:layout_width="0dp"
+        android:layout_height="72dp"
+        android:background="@color/fomo_surface_elevated"
+        android:elevation="2dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingEnd="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/direct_chat_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:padding="12dp"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/fomo_charcoal" />
+
+        <com.google.android.material.imageview.ShapeableImageView
+            android:id="@+id/direct_chat_avatar"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            android:background="@drawable/bg_avatar_placeholder"
+            android:contentDescription="@string/direct_chat_profile"
+            android:scaleType="centerCrop"
+            android:src="@drawable/bg_avatar_placeholder"
+            app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.FOMO.Circle" />
+
+        <LinearLayout
+            android:id="@+id/direct_chat_profile"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="11dp"
+            android:layout_weight="1"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:orientation="vertical">
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/direct_chat_name"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/fomo_charcoal"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Joko Owe" />
+
+            <com.google.android.material.textview.MaterialTextView
+                android:id="@+id/direct_chat_handle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:textColor="@color/fomo_text_secondary"
+                android:textSize="12sp"
+                tools:text="@joko.moves" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/direct_chat_list"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/screen_horizontal_padding"
+        android:paddingTop="14dp"
+        android:paddingEnd="@dimen/screen_horizontal_padding"
+        android:paddingBottom="10dp"
+        app:layout_constraintBottom_toTopOf="@id/direct_chat_composer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/direct_chat_header"
+        tools:itemCount="6"
+        tools:listitem="@layout/item_circle_message" />
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/direct_chat_progress"
+        android:layout_width="32dp"
+        android:layout_height="32dp"
+        app:indicatorColor="@color/fomo_primary"
+        app:layout_constraintBottom_toTopOf="@id/direct_chat_composer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/direct_chat_header" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/direct_chat_empty"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32dp"
+        android:gravity="center"
+        android:text="@string/direct_chat_empty"
+        android:textColor="@color/fomo_text_secondary"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/direct_chat_composer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/direct_chat_header"
+        tools:visibility="visible" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/direct_chat_error"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32dp"
+        android:gravity="center"
+        android:textColor="@color/fomo_error"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toTopOf="@id/direct_chat_composer"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/direct_chat_header"
+        tools:text="Chat could not be loaded."
+        tools:visibility="visible" />
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/direct_chat_composer"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/screen_horizontal_padding"
+        android:layout_marginEnd="@dimen/screen_horizontal_padding"
+        android:layout_marginBottom="12dp"
+        app:cardBackgroundColor="@color/fomo_surface_elevated"
+        app:cardCornerRadius="28dp"
+        app:cardElevation="2dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:strokeColor="@color/fomo_outline"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingStart="16dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="5dp"
+            android:paddingBottom="4dp">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/direct_chat_input"
+                android:layout_width="0dp"
+                android:layout_height="48dp"
+                android:layout_weight="1"
+                android:background="@null"
+                android:hint="@string/direct_chat_hint"
+                android:imeOptions="actionSend"
+                android:inputType="textCapSentences|textMultiLine"
+                android:maxLength="500"
+                android:maxLines="4"
+                android:paddingEnd="8dp"
+                android:textColor="@color/fomo_charcoal"
+                android:textColorHint="@color/fomo_text_secondary" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/direct_chat_send"
+                style="@style/Widget.Material3.Button.IconButton.Filled"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="@string/send_message"
+                app:backgroundTint="@color/fomo_primary"
+                app:icon="@drawable/ic_send"
+                app:iconTint="@android:color/white" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+</androidx.constraintlayout.widget.ConstraintLayout>

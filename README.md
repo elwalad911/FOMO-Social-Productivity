@@ -4,13 +4,16 @@ FOMO is a native Android social-productivity app inspired by familiar Instagram 
 
 ## Included experience
 
-- Google sign-in through the existing `LoginActivity` flow.
+- Google sign-in through the existing `LoginActivity` flow, plus optional email/password sign-in and registration.
 - Real-time home feed with progress stories, category filters, pull-to-refresh, encouragement, sharing, and intentional empty/error states.
-- Explore grid with responsive columns and live search across people, captions, categories, and circles.
+- Real-time Circle discussions with three focused communities, chat bubbles, member profiles, and a thoughtful composer.
+- Private Direct Messages backed by `chats/{chatId}/messages`, with deterministic one-to-one chat IDs.
 - Create Post composer with Android Photo Picker, category/circle/milestone fields, Firestore writes, and optional Firebase Storage upload.
 - Private Tracker with weekly goal, total progress, topics, streak, top category, and recent activity.
-- Google-backed Profile with responsive post grid, private stats, offline-safe account display, and sign-out confirmation.
-- Five top-level destinations with `BottomNavigationView` and Navigation Component state restoration.
+- Firebase-backed member directory and profile detail screen opened through an explicit Android Intent.
+- Profile with responsive post grid, private stats, offline-safe account display, and sign-out confirmation.
+- Five top-level destinations: Feed, Circles, Create, Tracker, and Profile.
+- Implicit Android Intents for sharing progress and opening reference links found in a post.
 - English and Indonesian resources plus tablet gutters in `values-sw600dp`.
 
 ## Architecture
@@ -18,17 +21,21 @@ FOMO is a native Android social-productivity app inspired by familiar Instagram 
 ```text
 app/src/main/java/com/fomo/app/
 ├── data/
-│   ├── model/          Post, PostDraft, ProgressStats
-│   └── repository/     PostRepository, PostStreamState
+│   ├── model/          Posts, users, circles, chat messages, progress stats
+│   └── repository/     Post, user, registration, and conversation data sources
 ├── ui/
 │   ├── home/           Feed UI, ViewModel, adapters
-│   ├── explore/        Explore UI, ViewModel, grid adapter
+│   ├── circles/        Circle discussion UI, ViewModel, message adapter
+│   ├── messages/       Member directory and direct chat
 │   ├── create/         Composer UI, ViewModel
 │   ├── tracker/        Tracker UI, ViewModel, adapter
-│   └── profile/        Profile UI, ViewModel
+│   ├── profile/        Current-user profile
+│   └── profiledetail/  Other-member profile state
 ├── util/               Network and progress-stat helpers
 ├── FomoApplication.kt  Firebase service initialization
-├── LoginActivity.kt    Existing Google/Firebase authentication
+├── LoginActivity.kt    Existing Google authentication plus route choices
+├── EmailLoginActivity.kt and RegisterActivity.kt
+├── UserProfileActivity.kt
 └── MainActivity.kt     Navigation host and five-tab shell
 ```
 
@@ -38,7 +45,7 @@ Each screen owns its UI state and rendering. Firestore access and mapping stay i
 
 1. Create/select a Firebase Android app with package `com.fomo.app`.
 2. Add debug and release SHA-1/SHA-256 fingerprints.
-3. Enable **Google** under Authentication → Sign-in method.
+3. Enable **Google** and **Email/Password** under Authentication → Sign-in method.
 4. Enable Cloud Firestore and Firebase Storage.
 5. Download the current `google-services.json` into `app/google-services.json`.
 6. Deploy the included rules from the repository root:
@@ -70,6 +77,12 @@ Collection: `posts`, ordered descending by `createdAt`.
 
 Likes use `posts/{postId}/likes/{uid}` so one authenticated account can encourage a post once.
 
+Additional collections:
+
+- `users/{uid}` stores the authenticated member profile used by Direct Messages.
+- `circles/{circleId}/messages/{messageId}` stores real-time group discussion messages.
+- `chats/{sortedUidPair}/messages/{messageId}` stores private one-to-one messages. The parent chat document contains exactly two participant IDs and the latest-message metadata.
+
 ## Build and run
 
 Use Android Studio with JDK 17 and Android SDK 34. Open the repository root, let Gradle sync, select a device, then run `app`.
@@ -86,4 +99,4 @@ The included GitHub Actions workflow runs unit tests and assembles the debug app
 
 ## Existing login safety
 
-The Google authentication implementation in `LoginActivity.kt` is unchanged. Successful authentication still launches `MainActivity`; the new destination graph starts at `HomeFeedFragment`. Sign-out is isolated to `ProfileViewModel` and returns to the same login screen.
+The Google Credential Manager and Firebase authentication methods in `LoginActivity.kt` are unchanged. Only two navigation buttons were added for email sign-in and registration. Successful Google authentication still launches `MainActivity`, and sign-out still returns to the same Google-first login screen.

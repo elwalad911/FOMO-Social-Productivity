@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fomo_background"
+    tools:context=".ui.messages.DirectMessagesFragment">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/direct_messages_toolbar"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:background="@color/fomo_background"
+        android:paddingEnd="12dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:subtitle="@string/direct_messages_subtitle"
+        app:subtitleTextColor="@color/fomo_text_secondary"
+        app:title="@string/direct_messages_title"
+        app:titleTextColor="@color/fomo_charcoal">
+
+        <ImageButton
+            android:id="@+id/direct_messages_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="start|center_vertical"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:padding="12dp"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/fomo_charcoal" />
+    </com.google.android.material.appbar.MaterialToolbar>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/direct_messages_list"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/screen_horizontal_padding"
+        android:paddingTop="16dp"
+        android:paddingEnd="@dimen/screen_horizontal_padding"
+        android:paddingBottom="24dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/direct_messages_toolbar"
+        tools:itemCount="6"
+        tools:listitem="@layout/item_direct_message_person" />
+
+    <com.google.android.material.progressindicator.CircularProgressIndicator
+        android:id="@+id/direct_messages_progress"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        app:indicatorColor="@color/fomo_primary"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/direct_messages_toolbar" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/direct_messages_empty"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32dp"
+        android:gravity="center"
+        android:lineSpacingExtra="3dp"
+        android:text="@string/direct_messages_empty"
+        android:textColor="@color/fomo_text_secondary"
+        android:textSize="15sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/direct_messages_toolbar"
+        tools:visibility="visible" />
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/direct_messages_error"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="32dp"
+        android:gravity="center"
+        android:textColor="@color/fomo_error"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/direct_messages_toolbar"
+        tools:text="People could not be loaded."
+        tools:visibility="visible" />
+</androidx.constraintlayout.widget.ConstraintLayout>

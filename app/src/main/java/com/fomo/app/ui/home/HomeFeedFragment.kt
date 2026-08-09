@@ -1,7 +1,10 @@
 package com.fomo.app.ui.home
 
+import android.content.ActivityNotFoundException
 import android.content.Intent
+import android.net.Uri
 import android.os.Bundle
+import android.util.Patterns
 import android.view.View
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.view.isVisible
@@ -283,8 +286,14 @@ class HomeFeedFragment : Fragment(R.layout.fragment_home_feed) {
     private fun showPostActions(post: Post, anchor: View) {
         PopupMenu(requireContext(), anchor).apply {
             menuInflater.inflate(R.menu.menu_post_actions, menu)
+            val referenceUri = extractReferenceUri(post.caption)
+            menu.findItem(R.id.action_open_reference).isVisible = referenceUri != null
             setOnMenuItemClickListener { item ->
                 when (item.itemId) {
+                    R.id.action_open_reference -> {
+                        referenceUri?.let(::openReference)
+                        true
+                    }
                     R.id.action_hide_post -> {
                         hiddenPostIds += post.id
                         submitFilteredPosts()
@@ -314,6 +323,36 @@ class HomeFeedFragment : Fragment(R.layout.fragment_home_feed) {
                 }
             }
             show()
+        }
+    }
+
+    private fun extractReferenceUri(text: String): Uri? {
+        val matcher = Patterns.WEB_URL.matcher(text)
+        if (!matcher.find()) return null
+        val rawUrl = matcher.group()
+            ?.trimEnd('.', ',', ';', ':', ')', ']', '}')
+            ?.takeIf(String::isNotEmpty)
+            ?: return null
+        val normalizedUrl = if (
+            rawUrl.startsWith("http://", ignoreCase = true) ||
+            rawUrl.startsWith("https://", ignoreCase = true)
+        ) {
+            rawUrl
+        } else {
+            "https://$rawUrl"
+        }
+        return Uri.parse(normalizedUrl)
+    }
+
+    private fun openReference(uri: Uri) {
+        try {
+            startActivity(Intent(Intent.ACTION_VIEW, uri))
+        } catch (_: ActivityNotFoundException) {
+            Snackbar.make(
+                binding.root,
+                R.string.open_reference_error,
+                Snackbar.LENGTH_SHORT,
+            ).show()
         }
     }
 

@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/profile_detail_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fomo_background"
+    tools:context=".UserProfileActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/profile_detail_toolbar"
+        android:layout_width="0dp"
+        android:layout_height="64dp"
+        android:background="@color/fomo_background"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:title="@string/profile_detail_title"
+        app:titleTextColor="@color/fomo_charcoal">
+
+        <ImageButton
+            android:id="@+id/profile_detail_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_gravity="start|center_vertical"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:padding="12dp"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/fomo_charcoal" />
+    </com.google.android.material.appbar.MaterialToolbar>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/screen_horizontal_padding"
+        android:paddingEnd="@dimen/screen_horizontal_padding"
+        android:paddingBottom="24dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/profile_detail_toolbar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                app:cardBackgroundColor="@color/fomo_surface_elevated"
+                app:cardCornerRadius="28dp"
+                app:cardElevation="3dp"
+                app:strokeColor="@color/fomo_outline"
+                app:strokeWidth="1dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="28dp">
+
+                    <com.google.android.material.imageview.ShapeableImageView
+                        android:id="@+id/profile_detail_avatar"
+                        android:layout_width="104dp"
+                        android:layout_height="104dp"
+                        android:background="@drawable/bg_avatar_placeholder"
+                        android:scaleType="centerCrop"
+                        android:src="@drawable/bg_avatar_placeholder"
+                        app:shapeAppearanceOverlay="@style/ShapeAppearanceOverlay.FOMO.Circle" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/profile_detail_name"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:gravity="center"
+                        android:textColor="@color/fomo_charcoal"
+                        android:textSize="24sp"
+                        android:textStyle="bold"
+                        tools:text="Muhammad Wildan" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/profile_detail_handle"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:textColor="@color/fomo_primary"
+                        android:textSize="14sp"
+                        tools:text="@wildan.moves" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/profile_detail_bio"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="18dp"
+                        android:gravity="center"
+                        android:lineSpacingExtra="3dp"
+                        android:textColor="@color/fomo_text_secondary"
+                        android:textSize="14sp"
+                        tools:text="Building steady progress, one intentional day at a time." />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/profile_detail_joined"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:text="@string/profile_detail_member"
+                        android:textColor="@color/fomo_text_secondary"
+                        android:textSize="12sp" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/profile_detail_return"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="24dp"
+                        android:text="@string/profile_detail_return"
+                        app:backgroundTint="@color/fomo_primary"
+                        app:cornerRadius="16dp"
+                        app:icon="@drawable/ic_chat_bubble_outline"
+                        app:iconTint="@android:color/white" />
+
+                    <com.google.android.material.progressindicator.CircularProgressIndicator
+                        android:id="@+id/profile_detail_progress"
+                        android:layout_width="28dp"
+                        android:layout_height="28dp"
+                        android:layout_marginTop="18dp"
+                        app:indicatorColor="@color/fomo_primary"
+                        app:indicatorSize="28dp"
+                        app:trackThickness="3dp" />
+
+                    <com.google.android.material.textview.MaterialTextView
+                        android:id="@+id/profile_detail_error"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:gravity="center"
+                        android:textColor="@color/fomo_error"
+                        android:textSize="13sp"
+                        android:visibility="gone"
+                        tools:text="Profile could not be refreshed. Showing saved details."
+                        tools:visibility="visible" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.constraintlayout.widget.ConstraintLayout>

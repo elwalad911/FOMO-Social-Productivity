@@ -5,9 +5,9 @@
         android:icon="@drawable/ic_nav_feed"
         android:title="@string/nav_feed" />
     <item
-        android:id="@+id/exploreFragment"
-        android:icon="@drawable/ic_search"
-        android:title="@string/nav_explore" />
+        android:id="@+id/circleDiscussionFragment"
+        android:icon="@drawable/ic_nav_circles"
+        android:title="@string/nav_circles" />
     <item
         android:id="@+id/createPostFragment"
         android:icon="@drawable/ic_nav_create"
