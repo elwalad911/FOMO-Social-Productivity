@@ -1,53 +1,47 @@
-# FOMO — Focus On Moving Onward
+# 🚀 FOMO – Social Productivity App
 
-Native Android foundation for an online-first social-productivity platform. The project uses Kotlin, XML layouts, ViewBinding, Material 3, Navigation, Firebase Authentication, Cloud Firestore, Android Credential Manager, coroutines, and RecyclerView `ListAdapter`.
+[![Android](https://img.shields.io/badge/Platform-Android-green.svg)](https://developer.android.com)
+[![Kotlin](https://img.shields.io/badge/Language-Kotlin-purple.svg)](https://kotlinlang.org)
+[![Architecture](https://img.shields.io/badge/Architecture-MVVM-blue.svg)](https://developer.android.com/topic/architecture)
+[![License](https://img.shields.io/badge/License-MIT-orange.svg)](LICENSE)
 
-## Architecture
+> **Turn FOMO (Fear Of Missing Out) into Productive Action.**  
+> FOMO adalah aplikasi Android berbasis sosial-produktivitas yang mengubah dorongan sosial menjadi motivasi positif. Alih-alih melakukan *passive scrolling*, pengguna dapat membagikan *progress stories*, melihat aktivitas teman, serta membangun kebiasaan produktif bersama komunitas.
 
-- `LoginActivity`: Google authentication through Credential Manager and Firebase Authentication.
-- `MainActivity`: single product activity hosting a Navigation `NavHostFragment`.
-- `HomeFeedFragment`: lifecycle-aware real-time Firestore feed.
-- `PostRepository`: listens to the `posts` collection and rejects cache-only snapshots.
-- `FomoApplication`: initializes Firebase and configures Firestore with memory-only cache, so data is not persisted to disk.
+---
 
-## Firebase setup
+## ✨ Fitur Utama
 
-1. Create a Firebase Android app with package name `com.fomo.app`.
-2. Add the debug and release SHA-1/SHA-256 fingerprints.
-3. Enable **Google** in Firebase Authentication → Sign-in method.
-4. Create or enable Cloud Firestore.
-5. Download the updated `google-services.json` and place it at `app/google-services.json`.
-6. Re-sync Gradle. The Google Services plugin generates `R.string.default_web_client_id`.
+- 📰 **Interactive Home Feed**: Feed dinamis untuk melihat kiriman produktivitas, berinteraksi (like, komentar, share), dan memfilter konten berdasarkan kategori.
+- ⏱️ **Progress Stories**: Modul cerita singkat untuk membagikan progres harian dan pencapaian milestone secara *real-time*.
+- 🔐 **Seamless Authentication**: Sistem login yang aman dan intuitif.
+- 🎨 **Minimalist & Modern UI**: Desain antarmuka bersih dengan dukungan *Light* & *Dark Mode*, mengacu pada standar komponen Material Design.
+- 📡 **Network Status & Reactive State**: Manajemen state UI responsif (`HomeFeedUiState`) serta deteksi status jaringan secara otomatis.
 
-The module applies the Google Services plugin only when `app/google-services.json` exists. Without it, a blank compile-time `default_web_client_id` resource is generated so the source remains buildable; sign-in shows a configuration message instead of crashing.
+---
 
-## Firestore collection contract
+## 🛠️ Tech Stack & Arsitektur
 
-Collection: `posts`
+Aplikasi ini dibangun menggunakan praktik terbaik pengembangan Android modern (*Modern Android Development*):
 
-Required fields:
+* **Bahasa**: [Kotlin](https://kotlinlang.org/)
+* **Arsitektur**: MVVM (Model-View-ViewModel) + Repository Pattern
+* **UI & Layout**: Android XML, ViewBinding, Material Components, Navigation Component
+* **Asynchronous & State**: Kotlin Coroutines, Flow / StateFlow / LiveData
+* **Build System**: Gradle dengan Kotlin DSL (`.gradle.kts`)
 
-- `authorName`: string
-- `caption`: string
-- `category`: string
-- `createdAt`: Firestore timestamp
+---
 
-Optional fields:
+## 📂 Struktur Proyek
 
-- `authorHandle`: string
-- `avatarUrl`: string
-- `circleName`: string
-- `imageUrl`: string
-- `milestoneText`: string
-
-Recommended query index: single-field descending index on `createdAt` (normally created automatically).
-
-## Build
-
-Open the project in a recent Android Studio with Android SDK 34 and JDK 17, then run:
-
-```bash
-gradle :app:assembleDebug
-```
-
-A Gradle wrapper binary is not included because the execution environment used to generate this foundation did not contain Gradle or network access. Android Studio can create/update the wrapper, or run `gradle wrapper --gradle-version 8.11.1` once Gradle is installed.
+```text
+com.fomo.app
+├── FomoApplication.kt
+├── LoginActivity.kt
+├── MainActivity.kt
+├── data/
+│   ├── model/         # Data class (e.g., Post)
+│   └── repository/    # PostRepository & data sources
+├── ui/
+│   └── home/          # HomeFeedFragment, HomeFeedViewModel, Adapters
+└── util/              # NetworkUtils & Helper classes
